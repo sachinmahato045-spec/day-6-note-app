@@ -1,0 +1,64 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #242424;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.notes-container {
+  padding: 20px;
+}
+
+/* Upper three sections */
+.input-section {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.input-section input {
+  padding: 10px;
+  width: 200px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+.input-section button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Notes section */
+.notes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.note-card {
+  background-color: #444;
+  padding: 15px;
+  border-radius: 8px;
+  min-width: 180px;
+}
+
+.note-card h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+.note-card p {
+  font-size: 14px;
+  color: #ddd;
+}
+
+
