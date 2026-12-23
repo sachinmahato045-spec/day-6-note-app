@@ -9,7 +9,7 @@ function App() {
 
   // GET API
   useEffect(() => {
-    axios.get('http://localhost:3000/notes')
+    axios.get('https://day-6-note-app.onrender.com/notes')
       .then((res) => {
         setNotes(res.data.note);
       })
@@ -26,7 +26,7 @@ function App() {
 
     console.log(title.value, description.value);
 
-    axios.post('http://localhost:3000/notes', {
+    axios.post('https://day-6-note-app.onrender.com/notes', {
       title: title.value,
       description: description.value
     })
@@ -40,7 +40,7 @@ function App() {
       });
   }
   function deleteNote(id) {
-  axios.delete(`http://localhost:3000/notes/${id}`)
+  axios.delete(`https://day-6-note-app.onrender.com/notes/${id}`)
     .then(() => {
       setNotes(notes.filter(note => note._id !== id));
     });
