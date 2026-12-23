@@ -7,49 +7,54 @@ function App() {
 
   const [notes, setNotes] = useState([]);
 
-  // GET API
+  const API_URL = 'https://day-6-note-app.onrender.com/notes';
+
+  // GET NOTES
   useEffect(() => {
-    axios.get('https://day-6-note-app.onrender.com/notes')
+    axios.get(API_URL)
       .then((res) => {
-        setNotes(res.data.note);
+        setNotes(res.data.notes);
       })
       .catch((err) => {
         console.log(err);
       });
   }, []);
 
-  // POST API
+  // CREATE NOTE
   function handleSubmit(e) {
     e.preventDefault();
 
     const { title, description } = e.target.elements;
 
-    console.log(title.value, description.value);
-
-    axios.post('https://day-6-note-app.onrender.com/notes', {
+    axios.post(API_URL, {
       title: title.value,
       description: description.value
     })
       .then((res) => {
-        console.log(res.data);
-        setNotes([...notes,res.data.note])
-        e.target.reset()
+        setNotes(prev => [...prev, res.data.note]);
+        e.target.reset();
       })
       .catch((err) => {
         console.log(err);
       });
   }
+
+  // DELETE NOTE
   function deleteNote(id) {
-  axios.delete(`https://day-6-note-app.onrender.com/notes/${id}`)
-    .then(() => {
-      setNotes(notes.filter(note => note._id !== id));
-    });
-}
+    axios.delete(`${API_URL}/${id}`)
+      .then(() => {
+        setNotes(prev => prev.filter(note => note._id !== id));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
 
   return (
     <div className="notes-container">
 
-      {/* POST form */}
+      <h1>My Notes App</h1>
+
       <form onSubmit={handleSubmit} className="input-section">
 
         <input
@@ -66,20 +71,23 @@ function App() {
           required
         />
 
-        <button type="submit">Create note</button>
+        <button type="submit">Create Note</button>
 
       </form>
 
-      {/* Display notes */}
       <div className="notes-list">
 
         {notes.map((note) => (
           <div className="note-card" key={note._id}>
+
             <h2>{note.title}</h2>
+
             <p>{note.description}</p>
+
             <button onClick={() => deleteNote(note._id)}>
-                  Delete
-                 </button>
+              Delete
+            </button>
+
           </div>
         ))}
 
@@ -90,6 +98,5 @@ function App() {
 }
 
 export default App;
-
 
 
